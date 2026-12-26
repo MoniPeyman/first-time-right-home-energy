@@ -3,67 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>First-time-right calculator</title>
+<title>Check every house, or only the risky ones?</title>
 <style>
-:root{--ink:#14212b;--mut:#52626d;--bg:#f6f7f5;--card:#fff;--line:#d9dedb;--accent:#0b6e69;--bad:#a23b2a}
+:root{--night:#14233a;--deep:#0e1a2e;--paper:#f6f5fb;--ink:#1c1a38;--soft:#b9c6dc;--coral:#ff7a85;--amber:#ffc861;--mint:#79e0bd;--house:#31476b}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:920px;margin:0 auto;padding:40px 20px}
-h1{font:600 30px/1.2 Georgia,"Times New Roman",serif;margin:0 0 8px}
-h2{font-size:16px;margin:0 0 12px}
-p{margin:0 0 12px;color:var(--mut)}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:13px;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
-section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
-label{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-label small{display:block;color:var(--mut)}
-input{width:100%;font:inherit;padding:6px 8px;border:1px solid #9aa6ab;border-radius:5px;text-align:right}
-input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.out{margin-bottom:16px}
-.net{font:600 32px/1.2 Georgia,serif;margin:4px 0;font-variant-numeric:tabular-nums}
-.pos{color:var(--accent)}.neg{color:var(--bad)}
-dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0 0;font-size:14px}
-dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+body{margin:0;font:16px/1.55 "Avenir Next",Avenir,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+.hero{background:linear-gradient(170deg,var(--deep),#1d3557);color:#f3f1ea;padding:40px 24px 28px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(34px,5.2vw,54px);line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;max-width:17ch}
+.hero p{margin:0 0 20px;color:var(--soft);max-width:62ch}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+button{font:inherit;color:#f3f1ea;background:none;border:1px solid #6b7fa8;border-radius:40px;padding:9px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.result{display:flex;flex-wrap:wrap;gap:8px 36px;align-items:baseline;min-height:74px}
+.money{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.facts{color:var(--soft);max-width:44ch}
+svg{width:100%;height:auto;display:block;margin:18px 0 12px}
+.h{fill:var(--house);transition:fill .35s}
+.h.back{fill:var(--coral)}.h.saved{fill:var(--mint)}
+.ring{fill:none;stroke:var(--amber);stroke-width:2.2;opacity:0;transition:opacity .35s}
+.ring.on{opacity:1}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.below{padding:28px 24px 48px}
+.below h2{font-size:24px;margin:0 0 8px}
+summary{cursor:pointer;font-weight:600;margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 32px}
+label{display:block;font-size:14px;padding:8px 0}
+label b{float:right;font-variant-numeric:tabular-nums}
+input{width:100%;accent-color:#1d3557}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>Does an extra quality check pay for itself?</h1>
-<p>{{COMPANY_NAME}} is a fictional {{PRODUCT}} company in {{MARKET}}. Compare checking every job with checking only high-risk jobs.</p>
-<span class="tag">All figures: {{STATUS}}. Change them to test your own assumptions.</span>
-<div class="grid">
-<section aria-label="Assumptions"><h2>Assumptions, per month</h2><div id="f"></div></section>
-<div aria-live="polite">
-<section class="out"><h2>Check every job</h2><div id="all"></div></section>
-<section class="out"><h2>Check high-risk jobs only</h2><div id="risk"></div></section>
-<section><h2>Break-even for checking every job</h2><p id="be"></p></section>
+<header class="hero" id="hero"><div class="wrap">
+<h1>Check every house, or only the risky ones?</h1>
+<p>Each house is one installation this month at {{COMPANY_NAME}}, a fictional installer in {{MARKET}}. Some need a second visit. Choose how to check and watch what changes.</p>
+<div class="modes" role="group" aria-label="Choose a check">
+<button data-m="none">No extra check</button><button data-m="all">Check every house</button><button data-m="risk">Check risky houses only</button>
 </div>
-</div>
-<p style="margin-top:20px">Not included: customer goodwill, warranty claims above revisit cost, training time and set-up effort.</p>
-</main>
+<div class="result" aria-live="polite"><div class="money" id="money"></div><div class="facts" id="facts"></div></div>
+<svg id="town" viewBox="0 0 1000 300" role="img" aria-label="100 houses showing return visits and checks"></svg>
+<div class="key"><span><i style="background:var(--coral)"></i>Needs a second visit</span><span><i style="background:var(--mint)"></i>Second visit avoided</span><span><i style="border:2px solid var(--amber)"></i>Checked</span><span>Illustrative numbers. Houses are rounded to whole visits.</span></div>
+</div></header>
+<main class="below"><div class="wrap">
+<h2 id="say"></h2>
+<p id="be"></p>
+<details><summary>Change the assumptions</summary><div class="grid" id="f"></div></details>
+</div></main>
 <script>
 const I={{INPUTS}};
-const f=document.getElementById('f'),v={};
+const $=id=>document.getElementById(id),v={};let mode='risk';
 for(const r of I){
-  const l=document.createElement('label'),t=document.createElement('span'),s=document.createElement('small'),i=document.createElement('input');
-  t.textContent=r.label;s.textContent=r.id+' · '+r.unit;t.appendChild(s);
-  i.type='number';i.min=0;if(r.unit==='%')i.max=100;i.value=r.value;i.oninput=calc;
-  l.append(t,i);f.appendChild(l);v[r.key]=()=>{let n=Math.max(0,Number(i.value)||0);return r.unit==='%'?Math.min(n,100)/100:n};
+ if(r.key==='jobs'||r.key==='revhours'){v[r.key]=()=>+r.value;continue}
+ const l=document.createElement('label'),i=document.createElement('input'),b=document.createElement('b'),pct=r.unit==='%';
+ i.type='range';i.min=0;i.max=pct?100:r.key==='revcost'?2000:r.key==='minutes'?120:150;i.value=r.value;
+ const show=()=>b.textContent=i.value+' '+r.unit.replace('EUR/hour','€ per hour').replace('EUR','€');
+ i.oninput=()=>{show();draw()};show();l.append(r.label,b,i);$('f').appendChild(l);v[r.key]=()=>pct?i.value/100:+i.value;
 }
-const eur=n=>(n<0?'−':'')+'€'+Math.abs(Math.round(n)).toLocaleString('en-GB');
-function card(id,jobShare,found){
-  const J=v.jobs(),avoidedN=J*v.revisit()*v.prevent()*v.catch()*found;
-  const saved=avoidedN*v.revcost(),cost=J*jobShare*v.minutes()/60*v.rate(),net=saved-cost;
-  const hours=avoidedN*v.revhours()-J*jobShare*v.minutes()/60;
-  document.getElementById(id).innerHTML=`<div class="net ${net<0?'neg':'pos'}">${eur(net)}</div><div>${net<0?'net loss':'net saving'} per month</div><dl><dt>Revisits avoided</dt><dd>${avoidedN.toFixed(1)}</dd><dt>Revisit cost avoided</dt><dd>${eur(saved)}</dd><dt>Cost of checking</dt><dd>${eur(cost)}</dd><dt>Crew hours freed (net)</dt><dd>${hours.toFixed(1)}</dd></dl>`;
+const NS='http://www.w3.org/2000/svg',houses=[];
+for(let n=0;n<100;n++){
+ const x=(n%20)*50+10,y=Math.floor(n/20)*60+8,g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${x},${y})`);
+ g.innerHTML='<path class="h" d="M0 17 15 3l15 14v23H0z"/><rect class="ring" x="-5" y="-3" width="40" height="48" rx="7"/>';
+ $('town').appendChild(g);houses.push([g.children[0],g.children[1]]);
 }
-function calc(){
-  card('all',1,1);card('risk',v.riskjobs(),v.riskshare());
-  const need=(v.minutes()/60*v.rate())/(v.revisit()*v.revcost());
-  const have=v.prevent()*v.catch(),b=document.getElementById('be');
-  b.textContent=!isFinite(need)?'Enter a revisit rate and cost above zero.':need>1?'At these values, checking every job cannot break even on revisit cost alone.':`The check must prevent at least ${(need*100).toFixed(0)}% of all revisits. Current assumption: ${(have*100).toFixed(0)}%.`;
+// fixed shuffled order so the same houses stay in place
+const order=[...Array(100).keys()].sort((a,b)=>(a*37+11)%101-(b*37+11)%101);
+const eur=n=>(n<0?'−':n>0?'+':'')+'€'+Math.abs(Math.round(n)).toLocaleString('en-GB');
+function sum(m){
+ const J=v.jobs(),share=m==='all'?1:m==='risk'?v.riskjobs():0,found=m==='all'?1:m==='risk'?v.riskshare():0;
+ const avoided=J*v.revisit()*v.prevent()*v.catch()*found,cost=J*share*v.minutes()/60*v.rate();
+ return{share,avoided,net:avoided*v.revcost()-cost,hours:avoided*v.revhours()-J*share*v.minutes()/60};
 }
-calc();
+function draw(){
+ const s=sum(mode),risky=Math.round(100*v.riskjobs()),back=Math.round(100*v.revisit()),saved=Math.min(back,Math.round(s.avoided*100/v.jobs()));
+ // return visits: preventable ones sit mostly in risky houses (first positions in `order`)
+ const inRisk=Math.min(risky,back,Math.round(back*v.prevent()*v.riskshare())),rest=Math.min(100-risky,back-inRisk);
+ const backs=[...order.slice(0,inRisk),...order.slice(risky,risky+rest)];
+ houses.forEach(([h,r],n)=>{h.setAttribute('class','h');r.classList.toggle('on',mode==='all'||(mode==='risk'&&order.indexOf(n)<risky))});
+ backs.forEach((n,k)=>houses[n][0].classList.add(k<saved?'saved':'back'));
+ $('money').textContent=eur(s.net);$('money').style.color=s.net<0?'var(--coral)':s.net>0?'var(--mint)':'#f3f1ea';
+ const h=Math.abs(s.hours).toFixed(0);
+ $('facts').textContent=mode==='none'?`${back} of 100 jobs need a second visit. Nothing is spent, nothing is saved.`:`a month. ${s.avoided.toFixed(1)} fewer second visits, and crews ${s.hours<0?'spend '+h+' more hours':'get '+h+' hours back'}.`;
+ const a=sum('all').net,k=sum('risk').net;
+ $('say').textContent=k>a&&k>0?'At these values, targeting the risky houses is the better choice.':a>k&&a>0?'At these values, checking every house is the better choice.':'At these values, neither check pays for itself on visit cost alone.';
+ $('be').textContent='This depends on recognising risky houses before the visit. That is the first thing to test with real records.';
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
+draw();
 </script>
 </body>
 </html>

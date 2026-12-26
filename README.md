@@ -1,25 +1,14 @@
-# First-Time-Right
-**Delivering good installation quality without runaway after-sales cost.**
-A case study for growing home-energy companies in Germany that run their own installation crews.
+# Check every house, or only the risky ones?
 
-> Fictional example company. All operating figures are illustrative assumptions, not measured results.
+![100 houses: second visits without a check, with every house checked, and with only risky houses checked](assets/houses.gif)
 
-## The question
-How can an installer improve quality while keeping after-sales service affordable?
+**First-Time-Right:** how a growing home-energy installer in Germany can improve quality without letting after-sales cost run away.
 
-## Short answer
-Do not add the same check to every job by default. In the illustrative model, a 30-minute check on **every** job costs more than the revisits it prevents (net −€1,130 a month). The same check on **high-risk jobs only** breaks slightly better than even (net +€309). The result depends on whether high-risk jobs can be recognised in advance, which has to be tested.
+In this example, checking **every** job loses **€1,130 a month**. Checking **only the risky jobs** gains **€309**. The catch: you have to recognise a risky house before you visit it.
 
-| Read | What is inside |
-|---|---|
-| [Report](report.md) | Problem, evidence, method, analysis, recommendation, limits |
-| [Customer journey](docs/journey.md) | Where errors start and where they show up |
-| [Checklist](docs/checklist.md) | Survey, handover and follow-up |
-| [90-day plan](docs/90-day-plan.md) | What to measure first |
-| [Calculator](calculator.html) | Download and open in a browser; change any assumption |
-| [How to reuse](HOW-TO-REUSE.md) | Rebuild with other inputs |
+**Try it:** download [calculator.html](calculator.html) and open it in your browser.
 
-## How this was made
-Question, audience, scope and decisions: Moni Peyman. Desk research, drafting and code: prepared with Claude, an AI system.
+**Go deeper:** [Report](report.md) · [Where errors start](docs/journey.md) · [Checklist](docs/checklist.md) · [First 90 days](docs/90-day-plan.md) · [Reuse with other data](HOW-TO-REUSE.md)
 
-Independent portfolio work. Not commissioned by, affiliated with or based on internal data of any company.
+---
+<sub>Fictional company and illustrative numbers, not measured results. Question, scope and decisions by Moni Peyman; research, writing and code prepared with Claude, an AI system. Independent work, not connected to any company.</sub>
