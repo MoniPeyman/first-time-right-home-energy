@@ -1,0 +1,11 @@
+id,key,label,value,unit,status
+V01,jobs,Installations per month,100,jobs,ILLUSTRATIVE
+V02,revisit,Jobs needing an unplanned revisit,12,%,ILLUSTRATIVE
+V03,revcost,Cost of one revisit,450,EUR,ILLUSTRATIVE
+V04,revhours,Crew time per revisit,4,hours,ILLUSTRATIVE
+V05,minutes,Time for the extra check,30,minutes,ILLUSTRATIVE
+V06,rate,Loaded labour cost,55,EUR/hour,ILLUSTRATIVE
+V07,prevent,Revisits caused at survey or installation,50,%,ILLUSTRATIVE
+V08,catch,Share of those the check catches,60,%,ILLUSTRATIVE
+V09,riskjobs,Jobs flagged as high risk,30,%,ILLUSTRATIVE
+V10,riskshare,Preventable revisits found in those jobs,70,%,ILLUSTRATIVE
