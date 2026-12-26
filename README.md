@@ -6,7 +6,7 @@
 
 In this example, checking **every** job loses **€1,130 a month**. Checking **only the risky jobs** gains **€309**. The catch: you have to recognise a risky house before you visit it.
 
-**Try it:** download [calculator.html](calculator.html) and open it in your browser.
+**[Open the live demo](https://monipeyman.github.io/first-time-right-home-energy/)** and switch between the three options.
 
 **Go deeper:** [Report](report.md) · [Where errors start](docs/journey.md) · [Checklist](docs/checklist.md) · [First 90 days](docs/90-day-plan.md) · [Reuse with other data](HOW-TO-REUSE.md)
 

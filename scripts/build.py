@@ -10,5 +10,6 @@ page = page.replace('{{INPUTS}}', json.dumps(inputs).replace('<', '\\u003c'))
 for k, v in cfg.items():
     page = page.replace('{{%s}}' % k, html.escape(v))
 assert '{{' not in page, 'unfilled label'
-(root/'calculator.html').write_text(page, encoding='utf-8')
-print('calculator.html written')
+for name in ('calculator.html', 'index.html'):
+    (root/name).write_text(page, encoding='utf-8')
+print('calculator.html and index.html written')
